@@ -1,401 +1,447 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
-
 <head>
-<!-- Google tag (gtag.js) -->
-<script async src="https://www.googletagmanager.com/gtag/js?id=G-YYY4W2YC0B"></script>
-<script>
-  window.dataLayer = window.dataLayer || [];
-  function gtag(){dataLayer.push(arguments);}
-  gtag('js', new Date());
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Christina Spaegele</title>
+<meta name="description" content="Christina Spaegele, physicist interested in innovating opto-electronic systems. Nanophotonics, electro-optics and quantum devices for AR and quantum technologies.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:ital,wght@0,400;0,500;0,600;1,400&family=Source+Serif+4:opsz,wght@8..60,400;8..60,500;8..60,600&display=swap">
+<style>
+/* Layout: quiet academic page. Sticky top bar; each section is a two-column row
+   (small section label left, content right) that stacks on phones. */
+:root {
+  --bg: #fbfcfd;
+  --surface: #eff2f5;
+  --fg: #15191e;
+  --muted: #59626d;
+  --rule: #dce1e6;
+  --accent: #245a7e;
+  --accent-soft: #e2ecf3;
+  --serif: "Source Serif 4", Georgia, "Times New Roman", serif;
+  --sans: "IBM Plex Sans", -apple-system, "Segoe UI", Roboto, sans-serif;
+  --mono: "IBM Plex Mono", ui-monospace, Menlo, Consolas, monospace;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #0f1216; --surface: #171c22; --fg: #e6e9ed; --muted: #9aa4af;
+    --rule: #28303a; --accent: #84b6da; --accent-soft: #1b2a37; color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --bg: #0f1216; --surface: #171c22; --fg: #e6e9ed; --muted: #9aa4af;
+  --rule: #28303a; --accent: #84b6da; --accent-soft: #1b2a37; color-scheme: dark;
+}
 
-  gtag('config', 'G-YYY4W2YC0B');
-</script>
-  <meta charset="utf-8">
-  <meta content="width=device-width, initial-scale=1.0" name="viewport">
+*, *::before, *::after { box-sizing: border-box; }
+html { scroll-behavior: smooth; scroll-padding-top: 72px; }
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+body {
+  margin: 0; background: var(--bg); color: var(--fg);
+  font: 400 16px/1.65 var(--sans);
+  -webkit-font-smoothing: antialiased;
+}
+a { color: var(--accent); text-decoration-thickness: 1px; text-underline-offset: 3px; }
+a:hover { text-decoration-thickness: 2px; }
+:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; border-radius: 2px; }
+h1, h2, h3 { font-family: var(--serif); font-weight: 500; text-wrap: balance; margin: 0; }
 
-  <title>Christina Spaegele personal webpage</title>
-  <meta content="" name="description">
-  <meta content="" name="keywords">
+.wrap {
+  max-width: 1080px; margin: 0 auto;
+  padding-left: max(24px, env(safe-area-inset-left, 0px));
+  padding-right: max(24px, env(safe-area-inset-right, 0px));
+}
+@media (max-width: 480px) {
+  .wrap { padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); }
+}
 
-  <!-- Favicons -->
-  <link href="assets/img/lightbulb.png" rel="icon">
-  <link href="assets/img/lightbulb.png" rel="apple-touch-icon">
+/* Top bar */
+body::before { content: ""; position: fixed; inset: 0 0 auto; height: env(safe-area-inset-top, 0px); z-index: 10; background: var(--bg); }
+.topbar {
+  position: sticky; top: env(safe-area-inset-top, 0px); z-index: 5;
+  background: color-mix(in srgb, var(--bg) 92%, transparent);
+  backdrop-filter: saturate(1.4) blur(8px);
+  border-bottom: 1px solid var(--rule);
+}
+.topbar .wrap { display: flex; align-items: center; justify-content: space-between; gap: 16px; height: 56px; }
+.brand { font-family: var(--serif); font-size: 18px; font-weight: 600; color: var(--fg); text-decoration: none; white-space: nowrap; }
+.nav { display: flex; gap: 22px; overflow-x: auto; scrollbar-width: none; }
+.nav::-webkit-scrollbar { display: none; }
+.nav a { color: var(--muted); text-decoration: none; font-size: 14px; white-space: nowrap; }
+.nav a:hover { color: var(--fg); }
+@media (max-width: 720px) { .brand { display: none; } .topbar .wrap { justify-content: flex-start; } .nav { gap: 18px; } }
 
-  <!-- Google Fonts -->
-  <link href="https://fonts.googleapis.com/css2?family=Roboto:ital,wght@0,300;0,400;0,500;0,700;1,400&family=Roboto+Slab:wght@400;600;700&display=swap" rel="stylesheet">
+/* Hero */
+.hero { padding-block: 72px 56px; }
+.hero .wrap { display: grid; grid-template-columns: 1fr 260px; gap: 56px; align-items: center; }
+.hero h1 { font-size: clamp(40px, 6vw, 60px); line-height: 1.05; letter-spacing: -0.01em; }
+.role { margin: 14px 0 0; font-size: 18px; color: var(--muted); }
+.role strong { color: var(--fg); font-weight: 500; }
+.lede { margin: 28px 0 0; font-family: var(--serif); font-size: clamp(20px, 2.4vw, 24px); line-height: 1.45; max-width: 34ch; }
+.actions { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 32px; }
+.btn {
+  display: inline-flex; align-items: center; gap: 8px; height: 40px; padding-inline: 16px;
+  border: 1px solid var(--rule); border-radius: 6px; font-size: 14px; font-weight: 500;
+  color: var(--fg); text-decoration: none; background: var(--bg);
+}
+.btn:hover { border-color: var(--accent); color: var(--accent); }
+.btn.primary { background: var(--accent); border-color: var(--accent); color: var(--bg); }
+.btn.primary:hover { color: var(--bg); filter: brightness(1.08); }
+.btn svg { width: 15px; height: 15px; }
 
-  <!-- Vendor CSS Files -->
-  <link href="assets/vendor/aos/aos.css" rel="stylesheet">
-  <link href="assets/vendor/bootstrap/css/bootstrap.min.css" rel="stylesheet">
-  <link href="assets/vendor/bootstrap-icons/bootstrap-icons.css" rel="stylesheet">
-  <link href="assets/vendor/boxicons/css/boxicons.min.css" rel="stylesheet">
-  <link href="assets/vendor/glightbox/css/glightbox.min.css" rel="stylesheet">
-  <link href="assets/vendor/swiper/swiper-bundle.min.css" rel="stylesheet">
+.portrait { position: relative; aspect-ratio: 4 / 5; max-width: 100%; margin: 0; border-radius: 4px; overflow: hidden; background: var(--surface); }
+.portrait img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+.portrait .mono { position: absolute; inset: 0; display: grid; place-items: center; font-family: var(--serif); font-size: 64px; color: var(--muted); }
+@media (max-width: 760px) {
+  .hero { padding-block: 40px 32px; }
+  .hero .wrap { grid-template-columns: 1fr; gap: 28px; }
+  .portrait { width: 140px; aspect-ratio: 1; border-radius: 50%; order: -1; }
+}
 
-  <!-- Template Main CSS File -->
-  <link href="assets/css/style.css" rel="stylesheet">
+/* Sections */
+section.block { border-top: 1px solid var(--rule); padding-block: 56px; }
+.block .wrap { display: grid; grid-template-columns: 180px minmax(0, 1fr); gap: 40px; }
+.label { font-family: var(--mono); font-size: 12px; letter-spacing: 0.08em; text-transform: uppercase; color: var(--muted); padding-top: 6px; }
+@media (max-width: 760px) { section.block { padding-block: 40px; } .block .wrap { grid-template-columns: 1fr; gap: 16px; } .label { padding-top: 0; } }
+.prose { max-width: 66ch; }
+.prose p { margin: 0 0 1em; }
+.prose p:last-child { margin-bottom: 0; }
 
+.about { display: grid; grid-template-columns: minmax(0, 1fr) 260px; gap: 48px; }
+.facts { display: grid; gap: 16px; align-content: start; margin: 0; font-size: 14px; }
+.facts dt { font-family: var(--mono); font-size: 11px; letter-spacing: 0.08em; text-transform: uppercase; color: var(--muted); }
+.facts dd { margin: 2px 0 0; }
+@media (max-width: 900px) { .about { grid-template-columns: 1fr; gap: 28px; } .facts { grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); } }
+
+/* Research */
+.intro { margin: 0 0 32px; max-width: 66ch; color: var(--muted); }
+.areas { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 32px 28px; }
+@media (max-width: 640px) { .areas { grid-template-columns: 1fr; } }
+.area { display: grid; gap: 14px; align-content: start; text-decoration: none; color: inherit; }
+.area figure { margin: 0; aspect-ratio: 4 / 3; max-width: 100%; border-radius: 4px; overflow: hidden; background: var(--surface); border: 1px solid var(--rule); }
+.area figure img { width: 100%; height: 100%; object-fit: cover; display: block; transition: transform .4s ease; }
+.area figure.noimg img { display: none; }
+.area:hover figure img { transform: scale(1.02); }
+@media (prefers-reduced-motion: reduce) { .area figure img { transition: none; } }
+.area h3 { font-size: 21px; line-height: 1.3; }
+.origin { font-family: var(--mono); font-size: 11px; letter-spacing: 0.08em; text-transform: uppercase; color: var(--muted); margin-bottom: -8px; }
+.area:hover h3 { color: var(--accent); }
+.area p { margin: 0; color: var(--muted); font-size: 15px; }
+.more { font-size: 14px; font-weight: 500; color: var(--accent); }
+
+/* Experience */
+.timeline { display: grid; gap: 28px; margin: 0; padding: 0; list-style: none; }
+.timeline li { display: grid; grid-template-columns: 120px minmax(0, 1fr); gap: 20px; }
+.when { font-family: var(--mono); font-size: 13px; color: var(--muted); font-variant-numeric: tabular-nums; padding-top: 3px; }
+.timeline h3 { font-family: var(--sans); font-size: 17px; font-weight: 600; }
+.org { color: var(--muted); }
+.timeline p { margin: 6px 0 0; max-width: 64ch; font-size: 15px; }
+.steps { margin: 10px 0 0; padding: 0; list-style: none; display: grid; gap: 4px; font-size: 14px; }
+.steps li { display: grid; grid-template-columns: 52px 1fr; gap: 12px; }
+.steps span:first-child { font-family: var(--mono); color: var(--muted); font-variant-numeric: tabular-nums; }
+@media (max-width: 520px) { .timeline li { grid-template-columns: 1fr; gap: 2px; } }
+.subhead { font-family: var(--mono); font-size: 12px; letter-spacing: 0.08em; text-transform: uppercase; color: var(--muted); margin: 44px 0 20px; }
+.subhead:first-child { margin-top: 0; }
+
+/* Publications */
+.counts { display: flex; flex-wrap: wrap; gap: 8px 24px; margin: 0 0 28px; font-size: 14px; color: var(--muted); }
+.counts b { color: var(--fg); font-weight: 600; font-variant-numeric: tabular-nums; }
+.pubs { margin: 0; padding: 0; list-style: none; display: grid; gap: 22px; counter-reset: pub; }
+.pubs > li { display: grid; grid-template-columns: 40px minmax(0, 1fr); gap: 12px; font-size: 15px; }
+.pubs > li::before { content: counter(pub); counter-increment: pub; font-family: var(--mono); font-size: 13px; color: var(--muted); padding-top: 2px; text-align: right; }
+.pubs.rev { counter-reset: pub var(--n); }
+.pubs.rev > li::before { counter-increment: pub -1; }
+.pub-title { font-family: var(--serif); font-size: 17px; font-weight: 500; display: block; line-height: 1.4; }
+.authors { color: var(--muted); display: block; margin-top: 3px; }
+.authors b { color: var(--fg); font-weight: 600; }
+.venue { display: block; margin-top: 3px; }
+.venue i { font-style: italic; }
+.tag { display: inline-block; margin-left: 6px; padding: 1px 7px; border-radius: 3px; background: var(--accent-soft); color: var(--accent); font-family: var(--mono); font-size: 11px; vertical-align: 1px; }
+.note { margin: 24px 0 0; font-size: 13px; color: var(--muted); }
+details { margin-top: 36px; border-top: 1px solid var(--rule); padding-top: 18px; }
+summary { cursor: pointer; font-weight: 500; color: var(--accent); list-style: none; display: flex; align-items: center; gap: 8px; }
+summary::-webkit-details-marker { display: none; }
+summary::before { content: "+"; font-family: var(--mono); width: 14px; }
+details[open] summary::before { content: "\2212"; }
+details .pubs { margin-top: 20px; gap: 14px; }
+details .pubs > li { font-size: 14px; }
+
+/* Talks */
+.talk-photos { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 20px; margin-bottom: 28px; }
+.talk-photos figure { margin: 0; display: grid; gap: 8px; }
+.talk-photos img { width: 100%; max-width: 100%; aspect-ratio: 16 / 9; object-fit: cover; border-radius: 4px; background: var(--surface); display: block; }
+.talk-photos figcaption { font-size: 13px; color: var(--muted); }
+@media (max-width: 600px) { .talk-photos { grid-template-columns: 1fr; } }
+.talks { width: 100%; border-collapse: collapse; font-size: 15px; }
+.talks td { padding: 12px 16px 12px 0; border-bottom: 1px solid var(--rule); vertical-align: top; }
+.talks tr:first-child td { border-top: 1px solid var(--rule); }
+.talks td:first-child { font-family: var(--mono); font-size: 13px; color: var(--muted); white-space: nowrap; width: 92px; font-variant-numeric: tabular-nums; padding-top: 14px; }
+.talks td:last-child { text-align: right; white-space: nowrap; padding-right: 0; }
+.talk-t { font-weight: 500; display: block; }
+.talk-v { color: var(--muted); font-size: 14px; }
+.kind { font-family: var(--mono); font-size: 11px; letter-spacing: 0.04em; color: var(--muted); }
+@media (max-width: 600px) {
+  .talks, .talks tbody, .talks tr, .talks td { display: block; width: auto; }
+  .talks tr { padding: 12px 0; border-bottom: 1px solid var(--rule); }
+  .talks tr:first-child { border-top: 1px solid var(--rule); }
+  .talks td, .talks tr:first-child td { border: 0; padding: 0; text-align: left; }
+  .talks td:first-child { width: auto; padding: 0 0 2px; }
+  .talks td:last-child { padding-top: 4px; }
+}
+
+/* Honors */
+.honors { margin: 0; padding: 0; list-style: none; display: grid; gap: 12px; }
+.honors li { display: grid; grid-template-columns: 92px minmax(0, 1fr); gap: 16px; font-size: 15px; }
+.honors .when { padding-top: 2px; }
+@media (max-width: 520px) { .honors li { grid-template-columns: 1fr; gap: 0; } }
+
+/* Footer */
+footer { border-top: 1px solid var(--rule); padding-block: 48px 64px; background: var(--surface); }
+footer .wrap { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 24px; align-items: end; }
+footer h2 { font-size: 26px; }
+footer p { margin: 8px 0 0; color: var(--muted); }
+.links { display: flex; flex-wrap: wrap; gap: 10px; }
+.small { width: 100%; font-size: 13px; color: var(--muted); margin-top: 16px; }
+</style>
 </head>
-
 <body>
 
-  <!-- ======= Mobile nav toggle button ======= -->
-  <i class="bi bi-list mobile-nav-toggle d-xl-none"></i>
+<header class="topbar">
+  <div class="wrap">
+    <a class="brand" href="#top">Christina Spaegele</a>
+    <nav class="nav" aria-label="Sections">
+      <a href="#about">About</a>
+      <a href="#research">Research</a>
+      <a href="#experience">Experience</a>
+      <a href="#talks">Talks</a>
+      <a href="#publications">Publications</a>
+      <a href="#contact">Contact</a>
+    </nav>
+  </div>
+</header>
 
-  <!-- ======= Header ======= -->
-  <header id="header">
-    <div class="d-flex flex-column">
-
-      <div class="profile">
-        <img src="assets/img/headshot1-square.jpeg" alt="" class="img-fluid rounded-circle">
-        <h1 class="text-light"><a href="index.html">Christina Spaegele</a></h1>
-        <div class="social-links mt-3 text-center">
-<!--          <a href="#" class="twitter"><i class="bx bxl-twitter"></i></a>--> 
-          <a href="https://scholar.google.com/citations?hl=en&user=rwTBs7oAAAAJ&view_op=list_works&sortby=pubdate" class="google-plus" target="_blank"><i class="bx bxl-google"></i></a>
-          <a href="https://www.linkedin.com/in/christina-spaegele-53a028193/" class="linkedin" target="_blank"><i class="bx bxl-linkedin"></i></a>
+<main id="top">
+  <section class="hero">
+    <div class="wrap">
+      <div>
+        <h1>Christina Spaegele</h1>
+        <p class="lede">I'm a physicist interested in innovating opto-electronic systems, from nanoscale devices to hardware for AR, robotic sensing and quantum technologies.</p>
+        <div class="actions">
+          <a class="btn primary" href="assets/docs/resume.pdf">
+            <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M8 2v8m0 0L5 7m3 3 3-3M3 13h10"/></svg>
+            CV (PDF)
+          </a>
+          <a class="btn" href="https://scholar.google.com/citations?hl=en&amp;user=rwTBs7oAAAAJ&amp;view_op=list_works&amp;sortby=pubdate">Google Scholar</a>
+          <a class="btn" href="https://www.linkedin.com/in/christina-spaegele-53a028193/">LinkedIn</a>
         </div>
       </div>
+      <figure class="portrait">
+        <span class="mono" aria-hidden="true">CS</span>
+        <img src="assets/img/headshot1.jpeg" alt="Portrait of Christina Spaegele" onerror="this.remove()">
+      </figure>
+    </div>
+  </section>
 
-      <nav id="navbar" class="nav-menu navbar">
-        <ul>
-          <li><a href="#hero" class="nav-link scrollto active"><i class="bx bx-home"></i> <span>Home</span></a></li>
-          <li><a href="#about" class="nav-link scrollto"><i class="bx bx-user"></i> <span>About</span></a></li>
-          <li><a href="#resume" class="nav-link scrollto"><i class="bx bx-file-blank"></i> <span>Resume</span></a></li>
-          <li><a href="#portfolio" class="nav-link scrollto"><i class="bx bx-book-content"></i> <span>Research</span></a></li>
-          <li><a href="#publications" class="nav-link scrollto"><i class="bx bx-server"></i> <span>Publications</span></a></li>
-<!--          <li><a href="#contact" class="nav-link scrollto"><i class="bx bx-envelope"></i> <span>Contact</span></a></li>-->
+  <section class="block" id="about">
+    <div class="wrap">
+      <div class="label">About</div>
+      <div class="about">
+        <div class="prose">
+          <p>I'm interested in the intersection between what a system can achieve in principle and what it takes to make it real. That means starting from first principles and physical limits, while keeping fabrication at scale and integration into working systems in view from the beginning. My current interests are augmented reality, robotic sensing and quantum technologies.</p>
+          <p>I did my PhD in Applied Physics at Harvard with Federico Capasso, studying how light, electrons and quasiparticles interact with matter at the nanoscale. This work spanned metasurfaces, optical cavities and lasers, optical singularities, 2D materials and solid-state quantum sensing. Before that I studied physics at Heidelberg University.</p>
+          <p>I currently hold a Lead Research Scientist position at Meta Reality Labs, where I lead prototyping efforts with research and engineering teams and manage a portfolio of external research collaborations.</p>
+        </div>
+        <dl class="facts">
+          <div><dt>PhD</dt><dd>Applied Physics, Harvard University, 2024</dd></div>
+          <div><dt>Fields</dt><dd>Nanophotonics, electro-optics, 2D materials, quantum devices, AR optics, robotic sensing</dd></div>
+          <div><dt>Languages</dt><dd>German, English, French</dd></div>
+        </dl>
+      </div>
+    </div>
+  </section>
+
+  <section class="block" id="research">
+    <div class="wrap">
+      <div class="label">Research</div>
+      <div>
+        <p class="intro">By controlling photons, electrons and quasiparticles at the nanoscale, we can build sources, detectors and modulators with opto-electrical responses that conventional components can't reach. Below are selected projects from my PhD at Harvard and from my work at Meta Reality Labs. Industry work appears here only where it has been published or presented publicly.</p>
+        <div class="areas">
+          <a class="area" href="cavity.html">
+            <figure><img src="assets/img/research/hologram_square.png" alt=""></figure>
+            <span class="origin">PhD research · Harvard</span>
+            <h3>Nanophotonic control of cavities and lasers</h3>
+            <p>Metasurfaces that shape and stabilize optical cavity modes, from holographic microcavities to wide-angle external-cavity lasers.</p>
+            <span class="more">More on this work →</span>
+          </a>
+          <a class="area" href="2dmaterials.html">
+            <figure><img src="assets/img/research/Integrated.png" alt="" style="object-position: 50% 70%"></figure>
+            <span class="origin">PhD research · Harvard</span>
+            <h3>Integrated platforms for 2D materials and quantum devices</h3>
+            <p>Substrate patterning to confine and control excitations in 2D materials and spin ensembles, as a route to new detectors, modulators and quantum sensors.</p>
+            <span class="more">More on this work →</span>
+          </a>
+          <a class="area" href="singularity.html">
+            <figure><img src="assets/img/research/singularity.gif" alt=""></figure>
+            <span class="origin">PhD research · Harvard</span>
+            <h3>Singular optics for advanced sensing</h3>
+            <p>Designing phase and polarization singularities, including topologically protected singularities in four-dimensional parameter space, and using them for sensing.</p>
+            <span class="more">More on this work →</span>
+          </a>
+          <a class="area" href="ar.html">
+            <figure><img src="assets/img/research/ar_glasses.png" alt=""></figure>
+            <span class="origin">Meta Reality Labs · published work</span>
+            <h3>Technologies for augmented reality</h3>
+            <p>Components with controlled spatial, temporal and angular response for compact, wide-field optics in next-generation AR glasses.</p>
+            <span class="more">More on this work →</span>
+          </a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="block" id="experience">
+    <div class="wrap">
+      <div class="label">Experience</div>
+      <div>
+        <h3 class="subhead">Positions</h3>
+        <ul class="timeline">
+          <li>
+            <div class="when">2024 – now</div>
+            <div>
+              <h3>Meta Reality Labs <span class="org">· Lead Research Scientist</span></h3>
+              <p>Leading design, prototyping and evaluation with cross-functional research and engineering teams, and managing an external research portfolio.</p>
+            </div>
+          </li>
+          <li>
+            <div class="when">2019 – 2024</div>
+            <div>
+              <h3>Harvard University <span class="org">· Capasso Group</span></h3>
+              <p>Doctoral research in nanophotonics, electro-optical devices and quantum technologies.</p>
+            </div>
+          </li>
+          <li>
+            <div class="when">2023</div>
+            <div>
+              <h3>Meta Reality Labs <span class="org">· Research intern, optical waveguides</span></h3>
+              <p>Waveguide design for augmented reality; the project reached a working demo shown to Meta's CEO within 12 weeks.</p>
+            </div>
+          </li>
+          <li>
+            <div class="when">2019</div>
+            <div>
+              <h3>Robert Bosch GmbH <span class="org">· Intern, technical strategy</span></h3>
+              <p>Optimizing vehicle E/E architectures with evolutionary algorithms.</p>
+            </div>
+          </li>
         </ul>
-      </nav><!-- .nav-menu -->
-    </div>
-  </header><!-- End Header -->
 
-  <!-- ======= Hero Section ======= -->
-  <section id="hero" class="d-flex flex-column justify-content-center align-items-center" style="color: white;">
-    <div class="hero-container" data-aos="fade-in">
-      <h1>Christina M. Spaegele</h1>
-      <h2>Bridging Fundamental Nanoscience and Next-Generation Opto-Electronic Devices</h2>
-    </div>
-  </section><!-- End Hero -->
+        <h3 class="subhead">Education</h3>
+        <ul class="timeline">
+          <li><div class="when">2019 – 2024</div><div><h3>PhD, Applied Physics</h3><span class="org">Harvard University · advisor Federico Capasso</span></div></li>
+          <li><div class="when">2022</div><div><h3>M.Sc., Applied Physics</h3><span class="org">Harvard University</span></div></li>
+          <li><div class="when">2015 – 2019</div><div><h3>B.Sc., Physics, summa cum laude</h3><span class="org">Heidelberg University</span></div></li>
+        </ul>
 
-  <main id="main">
-
-    <!-- ======= About Section ======= -->
-    <section id="about" class="about">
-      <div class="container">
-
-<div class="section-title">
-  <h2>About</h2>
-</div>
-<div class="row">
-  <div class="col-4" data-aos="fade-right">
-    <img src="assets/img/headshot1.jpeg" class="img-fluid" alt="Christina M. Spaegele">
-  </div>
-  <div class="col-8 pt-0 content" data-aos="fade-left">
-    <p>
-      Hi! I am a scientist working at the interface of fundamental nanoscience and real-world optoelectronic technologies. With a background spanning nano-optoelectronics, physics, and integrated device fabrication, I focus on the intersection of nano-optics, novel material platforms, and device integration to connect fundamental discoveries to new technologies.<br><br>
-      After studying physics at Ruprecht-Karls University Heidelberg, I received my Ph.D. in Applied Physics from Harvard University, where I worked with Professor Federico Capasso on advancing nanooptoelectronic devices and understanding light&ndash;matter interaction at the nanoscale.<br><br>
-      I am currently a Research Scientist at Meta Reality Labs, where I develop novel technologies and components with tunable spatial, temporal and angular responses for next-generation augmented reality devices.
-    </p>
-    <div class="row">
-      <div class="col-lg-6">
-        <ul>
-          <li><i class="bi bi-chevron-right"></i> <strong>Occupation:</strong> <span style="white-space: nowrap;">Research Scientist, Meta Reality Labs</span></li>
-          <li><i class="bi bi-chevron-right"></i> <strong>Email:</strong> <span>spaegele.christina@gmail.com</span></li>
+        <h3 class="subhead">Honors</h3>
+        <ul class="honors">
+          <li><span class="when">2022 – 24</span><span><a href="https://research.facebook.com/fellows/spaegele-christina-maria/">Meta PhD Fellowship</a></span></li>
+          <li><span class="when">2022</span><span><a href="https://risingstars.utexas.edu/profiles/christina-spaegele">EECS Rising Star</a></span></li>
+          <li><span class="when">2021</span><span>Certificate of Distinction in Teaching, Harvard University</span></li>
+          <li><span class="when">2015 – 19</span><span>German Academic Scholarship Foundation (Studienstiftung des deutschen Volkes)</span></li>
         </ul>
       </div>
     </div>
-    <!-- Resume download section -->
-    <div class="resume-download">
-      <p>Here is a link to my detailed resume :</p>
-      <a href="assets/docs/resume.pdf" class="btn" style="background-color: white; color: black; border: 1px solid black;" download="Christina_Spaegele_Resume">Download Resume</a>
+  </section>
+
+  <section class="block" id="talks">
+    <div class="wrap">
+      <div class="label">Talks &amp; panels</div>
+      <div style="min-width:0">
+        <div class="talk-photos">
+          <figure><img src="assets/img/speaking/dubai_2025.jpg" alt="Christina Spaegele speaking on a panel at the Dubai Future Forum" style="object-position: 50% 30%"><figcaption>Dubai Future Forum, 2025</figcaption></figure>
+          <figure><img src="assets/img/speaking/dublin_2026.png" alt="Christina Spaegele giving an invited talk on augmented reality devices" style="object-position: 50% 20%"><figcaption>META, Dublin 2026</figcaption></figure>
+        </div>
+        <table class="talks">
+          <tbody>
+            <tr><td>Aug 2026</td><td><span class="talk-t">SiC for AR glasses and quantum technologies</span><span class="talk-v">WE-Heraeus Seminar: Silicon Carbide, Device Integration for Quantum Technologies, Germany</span></td><td><span class="kind">Talk · Panel</span></td></tr>
+            <tr><td>Jul 2026</td><td><span class="talk-t">Wavefront and spectral control</span><span class="talk-v">Gordon Research Conference on Plasmonics and Nanophotonics, Maine</span></td><td><span class="kind">Discussion lead</span></td></tr>
+            <tr><td>Jul 2026</td><td><span class="talk-t">Technology translation and career perspective</span><span class="talk-v">Gordon Research Seminar on Plasmonics and Nanophotonics, Maine</span></td><td><span class="kind">Panel</span></td></tr>
+            <tr><td>Jul 2026</td><td><span class="talk-t">Nanophotonics for AR devices</span><span class="talk-v">META 2026, Dublin</span></td><td><span class="kind">Talk</span></td></tr>
+            <tr><td>Jun 2026</td><td><span class="talk-t">Breakthrough technologies powering AR devices</span><span class="talk-v">Stanford University</span></td><td><span class="kind">Seminar</span></td></tr>
+            <tr><td>Apr 2026</td><td><span class="talk-t">Engineering of nanoscale materials for AR devices</span><span class="talk-v">MIT</span></td><td><span class="kind">Lecture</span></td></tr>
+            <tr><td>Apr 2026</td><td><span class="talk-t">Substrate patterning-driven nanoscale engineering of 2D materials</span><span class="talk-v">MIT</span></td><td><span class="kind">Lecture</span></td></tr>
+            <tr><td>Nov 2025</td><td><span class="talk-t">Breakthrough technologies powering seamless wearables</span><span class="talk-v">Dubai Future Forum</span></td><td><span class="kind">Panel</span></td></tr>
+            <tr><td>2025</td><td><span class="talk-t">Nanophotonic design for AR displays: opportunities and challenges</span><span class="talk-v">META 2025, Malaga</span></td><td><span class="kind">Talk</span></td></tr>
+          </tbody>
+        </table>
+      </div>
     </div>
+  </section>
+
+  <section class="block" id="publications">
+    <div class="wrap">
+      <div class="label">Publications</div>
+      <div>
+        <p class="counts"><span><b>13</b> journal articles</span><span><b>18</b> conference proceedings</span><span><b>6</b> pending patents</span></p>
+        <ol class="pubs rev" style="--n: 14">
+          <li><div><span class="pub-title"><a href="https://arxiv.org/abs/2604.08957">A scalable platform for nanometer-scale quantum confinement</a></span><span class="authors"><b>Spaegele, C.M.*</b>, Rezaee, M.*, Werkmeister, T., Lim, S.W.D., Vaillancourt, K., Park, J.S., Chevalier, P., Kaminer, I., Kim, P., Capasso, F., Tamagnone, M.</span><span class="venue"><i>arXiv:2604.08957</i> (2026)<span class="tag">preprint</span></span></div></li>
+          <li><div><span class="pub-title"><a href="https://arxiv.org/abs/2506.11920">Collective many-body dynamics in a solid-state quantum sensor controlled through nanoscale magnetic gradients</a></span><span class="authors">Put, P.*, Leitao, N.*, Gao, H.*, <b>Spaegele, C.M.*</b>, et al., Lukin, M.</span><span class="venue"><i>arXiv:2506.11920</i> (2025)<span class="tag">preprint</span></span></div></li>
+          <li><div><span class="pub-title">Multidimensional optical singularities and their applications</span><span class="authors">Lim, S.W.D.*, <b>Spägele, C.M.*</b>, Capasso, F.</span><span class="venue"><i>Nature Reviews Electrical Engineering</i> 1–14 (2026)<span class="tag">review</span></span></div></li>
+          <li><div><span class="pub-title">Quantum-well metasurface for free-space-accessible enhanced nonlinear polarization</span><span class="authors">Fathi, P.U., Occhiodori, I., Devaney, P., Ricks, A., Ramesh, R., Ju, Y., Waqar, M., Letsou, T.P., <b>Spägele, C.M.</b>, Jung, H., Brener, I., Pan, X., Ossiander, M., Bank, S.R., Capasso, F.</span><span class="venue"><i>Nature Nanotechnology</i> (2026)</span></div></li>
+          <li><div><span class="pub-title">Superluminal correlations in ensembles of optical phase singularities</span><span class="authors">Bucher, T., Gorlach, A., Niedermayr, A., Yan, Q., Nahari, H., Wang, K., Ruimy, R., Adiv, Y., Yannai, M., Lenkiewicz Abudi, T., Janzen, E., <b>Spaegele, C.M.</b>, Roques-Carmes, C., Edgar, C., Koppens, F., Vanacore, G., Herzig Sheinfux, H., Tsesses, S., Kaminer, I.</span><span class="venue"><i>Nature</i> 651, 920–926 (2026)</span></div></li>
+          <li><div><span class="pub-title">Metasurface-controlled holographic microcavities</span><span class="authors">Sydney, M., Meretska, M.L., <b>Spaegele, C.M.</b>, Ossiander, M., Capasso, F.</span><span class="venue"><i>ACS Photonics</i> 11(3), 941–949 (2024)</span></div></li>
+          <li><div><span class="pub-title">Topologically protected optical polarization singularities in four-dimensional space</span><span class="authors"><b>Spaegele, C.M.</b>, Tamagnone, M., Lim, S.W.D., Ossiander, M., Meretska, M.L., Capasso, F.</span><span class="venue"><i>Science Advances</i> 9(24), eadh0369 (2023)</span></div></li>
+          <li><div><span class="pub-title">Point singularity array with metasurfaces</span><span class="authors">Lim, S.W.D., Park, J.S., Kazakov, D., <b>Spägele, C.M.</b>, Dorrah, A.H., Meretska, M.L., Capasso, F.</span><span class="venue"><i>Nature Communications</i> 14, 3237 (2023)</span></div></li>
+          <li><div><span class="pub-title">Metasurface-stabilized optical microcavities</span><span class="authors">Ossiander, M., Meretska, M.L., Rourke, S., <b>Spägele, C.</b>, Yin, X., Benea-Chelmus, I.C., Capasso, F.</span><span class="venue"><i>Nature Communications</i> 14, 1114 (2023)</span></div></li>
+          <li><div><span class="pub-title">Open optical cavities based on metasurfaces</span><span class="authors"><b>Spaegele, C.</b>, Capasso, F., Tamagnone, M.</span><span class="venue"><i>Reviews of Electromagnetics</i> 1 (2022)<span class="tag">invited comment</span></span></div></li>
+          <li><div><span class="pub-title">Multifunctional wide-angle optics and lasing based on supercell metasurfaces</span><span class="authors"><b>Spägele, C.</b>, Tamagnone, M., Kazakov, D., Ossiander, M., Piccardo, M., Capasso, F.</span><span class="venue"><i>Nature Communications</i> 12, 3787 (2021)</span></div></li>
+          <li><div><span class="pub-title">Polariton nanophotonics using phase-change materials</span><span class="authors">Chaudhary, K.*, Tamagnone, M.*, Yin, X.*, <b>Spägele, C.M.*</b>, Oscurato, S.L., Li, J., Persch, C., Li, R., Rubin, N.A., Jauregui, L.A., Watanabe, K., Taniguchi, T., Kim, P., Wuttig, M., Edgar, J.H., Ambrosio, A., Capasso, F.</span><span class="venue"><i>Nature Communications</i> 10, 4487 (2019)</span></div></li>
+          <li><div><span class="pub-title"><a href="https://arxiv.org/abs/1905.02177">High quality factor polariton resonators using van der Waals materials</a></span><span class="authors">Tamagnone, M., Chaudhary, K., <b>Spaegele, C.M.</b>, Zhu, A., Meretska, M., Li, J., Edgar, J.H., Ambrosio, A., Capasso, F.</span><span class="venue"><i>arXiv:1905.02177</i> (2019)<span class="tag">preprint</span></span></div></li>
+        </ol>
+        <p class="note">* equal contribution. The full, current list is on <a href="https://scholar.google.com/citations?hl=en&amp;user=rwTBs7oAAAAJ&amp;view_op=list_works&amp;sortby=pubdate">Google Scholar</a>.</p>
+
+        <details>
+          <summary>Conference proceedings (18)</summary>
+          <ol class="pubs rev" style="--n: 19">
+            <li><div>Arose, C., Jung, H., Yang, H., Nie, Z., Shi, Z., <b>Spaegele, C.</b>, et al., Iyer, P.P. High speed beam steering with liquid-crystal semiconductor metasurface at visible wavelengths. <i>Advances in Display Technologies XVI</i>, SPIE, 2026.</div></li>
+            <li><div>Fathi, P.U., Ossiander, M., Ricks, A., Wen, K., Letsou, T., <b>Spägele, C.</b>, et al., Capasso, F. Enhancing second harmonic generation with digital alloys using metasurfaces. <i>SPIE Photonics West</i>, 2025.</div></li>
+            <li><div>Ossiander, M., Mason, S., Meretska, M., Rourke, S., <b>Spägele, C.</b>, Yin, X., Benea-Chelmus, I.C., Capasso, F. Metasurface-controlled holographic microcavities. <i>SPIE Photonics West</i>, 2025.</div></li>
+            <li><div>Leitao, N.T., Put, P., <b>Spaegele, C.</b>, Gao, H., Makarova, O.A., Capasso, F., Yao, N.Y., et al. Nanoscale control and imaging of many-body dynamics in a critical dipolar ensemble. <i>SMT</i>, 2025.</div></li>
+            <li><div>Capasso, F., Lim, S.W.D., <b>Spaegele, C.M.</b> Singularity engineering with metasurfaces: from 0D to 4D. <i>High Contrast Metastructures XIII</i>, SPIE, 2024.</div></li>
+            <li><div>Lim, S.W.D., Park, J.S., Kazakov, D., <b>Spaegele, C.M.</b>, Dorrah, A.H., Meretska, M.L., Capasso, F. Point singularity array with metasurfaces for blue-detuned atomic traps. <i>Optical Trapping and Optical Micromanipulation XX</i>, SPIE, 2023.</div></li>
+            <li><div><b>Spaegele, C.M.</b>, Tamagnone, M., Lim, S.W.D., Ossiander, M., Meretska, M., Capasso, F. Topologically protected polarization singularities in four dimensions. <i>CLEO</i>, 2023.</div></li>
+            <li><div>Park, J.S., Vaillancourt, K., Lim, S.W.D., <b>Spaegele, C.M.</b>, Capasso, F. All-dielectric, visible wavelength focusing metalens with planar surface for mechanical robustness. <i>CLEO</i>, 2023.</div></li>
+            <li><div>Martin, L., Gao, H., Makarova, O., Leitao, N., Zhu, Q.Z., Zhou, H., <b>Spaegele, C.</b>, et al., Capasso, F. Nanoscale control and readout of nitrogen vacancy ensembles for imaging and many-body physics. <i>APS March Meeting</i>, 2023.</div></li>
+            <li><div>Ossiander, M., Meretska, M.L., Rourke, S., <b>Spägele, C.</b>, Yin, X., Benea-Chelmus, I.C., Capasso, F. Optical microcavities stabilized using dielectric metasurfaces. <i>CLEO</i>, 2022.</div></li>
+            <li><div>Makarova, O., Martin, L., <b>Spaegele, C.</b>, et al., Walsworth, R. Towards non-equilibrium spin dynamics with spin spirals in dense ensembles of NV centers. <i>APS March Meeting</i>, 2022.</div></li>
+            <li><div><b>Spaegele, C.</b>, Tamagnone, M., Kazakov, D., Ossiander, M., Piccardo, M., Capasso, F. External cavity lasers based on wide-angle multifunctional metasurfaces. <i>Metamaterials, Metadevices, and Metasystems</i>, SPIE, 2021.</div></li>
+            <li><div><b>Spägele, C.M.</b>, Tamagnone, M., Kazakov, D., Ossiander, M., Piccardo, M., Capasso, F. Non-local multifunctional metasurfaces and their external cavity laser application. <i>CLEO</i>, 2021.</div></li>
+            <li><div><b>Spägele, C.M.</b>, Tamagnone, M., Kazakov, D., Piccardo, M., Capasso, F. Metasurface-based external cavity diode laser. <i>CLEO</i>, 2020.</div></li>
+            <li><div>Tamagnone, M., Meretska, M., Chaudhary, K., <b>Spägele, C.M.</b>, et al., Capasso, F. High Q-factor resonators and nanoantennas based on phonon polaritons in van der Waals materials. <i>CLEO</i>, 2020.</div></li>
+            <li><div><b>Spägele, C.M.</b>, Yin, X., Tamagnone, M., et al., Capasso, F. Reconfigurable polaritonics using phase change materials. <i>DPG Spring Meeting</i>, 2020.</div></li>
+            <li><div>Tamagnone, M., Chaudhary, K., Yin, X., <b>Spägele, C.</b>, et al., Capasso, F. Polariton meta-optics with phase-change materials. <i>CLEO</i>, 2019.</div></li>
+            <li><div>Yin, X., <b>Spägele, C.M.</b>, Tamagnone, M., et al., Capasso, F. Reconfigurable mid-infrared optical elements using phase change materials. <i>CLEO</i>, 2019.</div></li>
+          </ol>
+        </details>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer id="contact">
+  <div class="wrap">
+    <div>
+      <h2>Get in touch</h2>
+      <p>For collaborations, talks or questions about my work: <span style="color:var(--fg)">spaegele.christina@gmail.com</span></p>
+    </div>
+    <div class="links">
+      <a class="btn" href="mailto:spaegele.christina@gmail.com">Email</a>
+      <a class="btn" href="https://scholar.google.com/citations?hl=en&amp;user=rwTBs7oAAAAJ&amp;view_op=list_works&amp;sortby=pubdate">Google Scholar</a>
+      <a class="btn" href="https://www.linkedin.com/in/christina-spaegele-53a028193/">LinkedIn</a>
+    </div>
+    <p class="small">© 2026 Christina Spaegele</p>
   </div>
-</div>
-
-
-      </div>
-    </section><!-- End About Section -->
-    
-
-    <!-- ======= Resume Section ======= -->
-<section id="resume" class="resume">
-  <div class="container">
-
-    <div class="section-title">
-      <h2>Resume</h2>
-      <p></p>
-    </div>
-
-    <div class="row">
-      <div class="col-lg-12" data-aos="fade-up">
-        <h3 class="resume-title">Education</h3>
-        <div class="resume-item">
-          <h4 style="font-weight: 400;">PhD Applied Physics &mdash; Harvard University (2019&ndash;2024)</h4>
-        </div>
-        <div class="resume-item">
-          <h4 style="font-weight: 400;">M.Sc. Applied Physics &mdash; Harvard University (2022)</h4>
-        </div>
-        <div class="resume-item">
-          <h4 style="font-weight: 400;">B.Sc Physics &mdash; Ruprecht-Karls University, Heidelberg (2015&ndash;2019)</h4>
-        </div>
-        <div class="resume-item">
-          <h4 style="font-weight: 400;">Mini-MBA &mdash; Harvard GSAS Business Club (Summer 2022)</h4>
-        </div>
-      </div>
-    </div>
-    <div class="row">
-      <div class="col-lg-12" data-aos="fade-up" data-aos-delay="100">
-        <h3 class="resume-title">Professional Experience</h3>
-        <div class="resume-item">
-          <h4>Research Scientist, Display System Research &mdash; Meta Reality Labs (07/2024&ndash;present)</h4>
-          <ul>
-            <li>Developing new technologies and architectures for next generation AR.</li>
-            <li>Leading design, prototyping and evaluation efforts with cross-functional research and engineering teams.</li>
-            <li>Sourcing and managing an external research portfolio.</li>
-          </ul>
-        </div>
-        <div class="resume-item">
-          <h4>Research Intern, Optical Waveguide Design Team &mdash; Meta Reality Labs (Summer 2023)</h4>
-          <ul>
-            <li>Developing waveguides for augmented reality applications.</li>
-            <li>Internship resulted in a proof of life demo to META CEO after 12 weeks.</li>
-          </ul>
-        </div>
-        <div class="resume-item">
-          <h4>Intern, Technical Strategy Department &mdash; Robert Bosch GmbH (Summer 2019)</h4>
-          <ul>
-            <li>Optimizing future EE-architectures in vehicles using evolutionary algorithms.</li>
-            <li>Improvement of an optimization software via Java coding.</li>
-            <li>Supporting the preparation and execution of EE-architecture workshops.</li>
-          </ul>
-        </div>
-        <div class="resume-item">
-          <h4>Research Intern &mdash; Fritz Haber Institute, Berlin (Summer 2014)</h4>
-          <ul>
-            <li>Participating in chemical catalysts research.</li>
-          </ul>
-        </div>
-      </div>
-    </div>
-<div class="col-lg-6" data-aos="fade-up" data-aos-delay="100">
-        <h3 class="resume-title">Selected Honors & Awards</h3>
-	<ul><li> <a href="https://research.facebook.com/fellows/spaegele-christina-maria/"><strong>Meta PhD Fellowship</strong></a>: (Tuition + $83k) (2022&ndash;2024)</li></ul>
-	<ul><li><a href="https://risingstars.utexas.edu/profiles/christina-spaegele"><strong>EECS Rising Star 2022</strong></a>: Selected for workshop based on competitive application.</li></ul>
-	<ul><li> Certificate of distinction in teaching, Harvard University (2021)</li></ul>
-<ul><li> German Academic Foundation Scholarship (2015&ndash;2019) (awarded to top 0.5% of German students nationwide)</li></ul>
-	<ul><li> Glemser Foundation for future excellence Scholarship (2015)</li></ul>
-	<ul><li> Multiple university entrance diploma valedictorian awards (2015):
-	<ul>
-		<li>FERRY-PORSCHE award for extraordinary performances in mathematics and physics/engineering</li>
-		<li>German Physical Society (DPG) award</li>
-		<li>German Mathematical Society (DMV) award</li>
-		<li>German Chemical Society (GDCh) award</li>
-		<li>Foundation Humanismus Heute (Latin) award</li>
-	</ul>
-        
-        
-      </div>
-    </div>
-  </div>
-
-
-
-
-</section><!-- End Resume Section -->
-
-
-    <!-- ======= Portfolio Section ======= -->
-    <section id="portfolio" class="portfolio section-bg">
-      <div class="container">
-
-        <div class="section-title">
-          <h2>Research</h2>
-          <p>My research sits at the interface of fundamental nanoscience and real-world opto-electronic applications. Through the investigation and control of photons, electrons, and quasiparticles at the nanoscale, it becomes possible to develop devices and components &mdash; such as sources, detectors, and modulators &mdash; with unconventional electrooptical responses. For instance, nanophotonic structures can enhance cavity-based sources such as lasers; controlling excitations in 2D materials and quantum dots opens routes to novel detectors and modulators; a deepened understanding and control over singularities can enable the creation of entirely new types of singularities and unlock advanced sensing modalities; and the precise control over the temporal, spatial, and angular response of optical components is at the heart of the compact, wide-field optics required for next-generation augmented reality glasses. Together, these directions aim to turn nanoscale physical insight into real-world optoelectronic technologies. Click on the image captions below to learn more!</p>
-        </div>
-
-<!--
-        <div class="row" data-aos="fade-up">
-          <div class="col-lg-12 d-flex justify-content-center">
-            <ul id="portfolio-flters">
-              <li data-filter="*" class="filter-active">All</li>
-              <li data-filter=".filter-app">App</li>
-              <li data-filter=".filter-card">Card</li>
-              <li data-filter=".filter-web">Web</li>
-            </ul>
-          </div>
-        </div>
--->
-
-        <div class="row portfolio-container" data-aos="fade-up" data-aos-delay="100">
-
-
-
-          <div class="col-lg-4 col-md-6 portfolio-item filter-web">
-            <div class="portfolio-wrap">
-              <img src="assets/img/research/hologram_square.png" class="img-fluid" alt="">
-              <div class="portfolio-links">
-                <a href="cavity.html" title="More Details"><i class="bx bx-link"></i></a>
-              </div>
-                <div class="hover-title">Nanophotonic Control of Cavities and Cavity Lasers</div>
-            </div>
-          </div>
-
-          <div class="col-lg-4 col-md-6 portfolio-item filter-app">
-            <div class="portfolio-wrap">
-              <img src="assets/img/research/Integrated.png" class="img-fluid" alt="">
-              <div class="portfolio-links">
-                <a href="2dmaterials.html" title="More Details"><i class="bx bx-link"></i></a>
-              </div>
-                <div class="hover-title">Integrated Platforms for 2D Materials and Quantum Devices</div>
-            </div>
-          </div>
-
-          <div class="col-lg-4 col-md-6 portfolio-item filter-app">
-            <div class="portfolio-wrap">
-              <img src="assets/img/research/singularity.gif" class="img-fluid" alt="">
-              <div class="portfolio-links">
-                <a href="singularity.html" title="More Details"><i class="bx bx-link"></i></a>
-              </div>
-                <div class="hover-title">Singular Optics for Advanced Sensing</div>
-            </div>
-          </div>
-
-          <div class="col-lg-4 col-md-6 portfolio-item filter-app">
-            <div class="portfolio-wrap">
-              <img src="assets/img/research/ar_glasses.png" class="img-fluid" alt="">
-              <div class="portfolio-links">
-                <a href="ar.html" title="More Details"><i class="bx bx-link"></i></a>
-              </div>
-                <div class="hover-title">Next-Generation Technologies for AR</div>
-            </div>
-          </div>
-
-        </div>
-
-      </div>
-    </section><!-- End Portfolio Section -->
-    
-<!-- ======= Publications Section ======= -->
-<section id="publications" class="portfolio section-bg">
-  <div class="container">
-
-    <div class="section-title">
-      <h2>Publications</h2>
-      <p> An updated list of publications can be found on my <a href = "https://scholar.google.com/citations?hl=en&user=rwTBs7oAAAAJ&view_op=list_works&sortby=pubdate" target="_blank" style = "text-decoration:underline">Google Scholar page</a>. </p>
-          <p style = "font-style italic">* denotes equal contribution.</p>
-    </div>
-
-    <div class="row portfolio-container" data-aos="fade-up" data-aos-delay="100">
-      <div class="col-lg-12">
-        <div class="portfolio-info">
-          <h3>Journal Articles</h3>
-          <ul class="list-unstyled">
-                <ol reversed>
-                  <li>Bucher, T., Gorlach, A., Niedermayr, A., Yan, Q., Nahari, H., Wang, K., Ruimy, R., Adiv, Y., Yannai, M., Lenkiewicz Abudi, T., Janzen, E., <b>Spaegele, C.M.</b>, Roques-Carmes, C., Edgar, C., Koppens, F., Vanacore, G., Herzig, H., Sheinfux, Tsesses, S. and Kaminer, I. <em>Superluminal Correlations in Ensembles of Optical Phase Singularities.</em> <strong>Nature</strong> 651, 920–926 (2026).</li>
-                  <li>Put, P.*, Leitao, N.*, Gao, H.*, <b>Spaegele, C.M.</b>*, et al., and Lukin, M. <em>Collective many-body dynamics in a solid-state quantum sensor controlled through nanoscale magnetic gradients.</em> arXiv preprint arXiv:2506.11920.</li>
-                  <li>Lim, S.W.D.* and <b>Sp&#228;gele, C.M.</b>* and Capasso, F. <em>Topology driven applications in optical singularities.</em> arXiv preprint arXiv:2406.00784.</li>
-                  <li>Sydney, M., Meretska, M.L., <b>Spaegele, C.M.</b>, Ossiander, M. and Capasso, F. <em>Metasurface-controlled holographic microcavities.</em> <strong>ACS Photonics</strong> 11, no. 3 (2024): 941-949.</li>
-                  <li><b>Spaegele, C.M.</b>, Tamagnone, M., Lim, S.W.D., Ossiander, M., Meretska, M.L. and Capasso, F. (2023). <em>Topologically protected optical polarization singularities in four-dimensional space.</em> <strong>Science Advances</strong>, 9(24), p.eadh0369.</li>
-                  <li>Lim, S.W.D., Park, J.S., Kazakov, D., <b>Spaegele, C.M.</b>, Dorrah, A.H., Meretska, M.L. and Capasso, F. (2023). <em>Point singularity array with metasurfaces.</em> <strong>Nature Communications</strong>, 14(1), p.3237.</li>
-                  <li>Ossiander, M., Meretska, M.L., Rourke, S., <b>Spaegele, C.M.</b>, Yin, X., Benea-Chelmus, I.C. and Capasso, F. (2023). <em>Metasurface-stabilized optical microcavities.</em> <strong>Nature Communications</strong>, 14(1), p.1114.</li>
-                  <li><b>Spaegele, C.M.</b>, Capasso, F. and Tamagnone, M. (2022). <em>Open Optical Cavities based on Metasurfaces.</em> <strong>Reviews of Electromagnetics</strong>, 1, invited comment.</li>
-                  <li><b>Spaegele, C.M.</b>, Tamagnone, M., Kazakov, D., Ossiander, M., Piccardo, M. and Capasso, F. (2021). <em>Multifunctional wide-angle optics and lasing based on supercell metasurfaces.</em> <strong>Nature Communications</strong>, 12(1), p.3787.</li>
-                  <li>Chaudhary, K.*, Tamagnone, M.*, Yin, X.*, <b>Spaegele, C.M.</b>*, Oscurato, S.L., Li, J., Persch, C., Li, R., Rubin, N.A., Jauregui, L.A., Watanabe, K., Taniguchi, T., Kim, P., Wuttig, M., Edgar, J.H., Ambrosio, A. and Capasso, F. (2019). <em>Polariton nanophotonics using phase-change materials.</em> <strong>Nature Communications</strong>, 10(1), p.4487.</li>
-                  <li>Tamagnone, M., Chaudhary, K., <b>Spaegele, C.M.</b>, Zhu, A., Meretska, M., Li, J., Edgar, J.H., Ambrosio, A. and Capasso, F. (2019). <em>High quality factor polariton resonators using van der Waals materials.</em> arXiv preprint arXiv:1905.02177.</li>
-                </ol>
-          </ul>
-        </div>
-        <div class="portfolio-info" style="margin-top: 40px;">
-          <h3>Speaking Engagements</h3>
-          <div class="row mb-4">
-            <div class="col-md-6">
-              <div style="height: 260px; border-radius: 4px; position: relative; background-image: url('assets/img/speaking/dubai_2025.jpg'); background-size: cover; background-position: center top;">
-                <span style="position: absolute; bottom: 10px; right: 10px; background: rgba(0,0,0,0.75); color: white; font-size: 0.75rem; padding: 3px 8px; border-radius: 3px;">Dubai, 2025</span>
-              </div>
-            </div>
-            <div class="col-md-6">
-              <div style="height: 260px; border-radius: 4px; position: relative; background-image: url('assets/img/speaking/mit_2026.png'); background-size: cover; background-position: center top;">
-                <span style="position: absolute; bottom: 10px; right: 10px; background: rgba(0,0,0,0.75); color: white; font-size: 0.75rem; padding: 3px 8px; border-radius: 3px;">META, Dublin 2025</span>
-              </div>
-            </div>
-          </div>
-
-          <h4 style="margin-top: 28px; margin-bottom: 12px;"><strong>Invited Talks &amp; Panels</strong></h4>
-          <ul class="list-unstyled">
-            <ol reversed>
-              <li><b>Spaegele, C.</b>, 863. WE-Heraeus-Seminar: Silicon Carbide: Device Integration for Quantum Technologies, Germany, August 2026 — <strong>Invited Talk</strong>.</li>
-              <li><b>Spaegele, C.</b>, Wavefront and Spectral Control, Plasmonics and Nanophotonics Gordon Research Conference, Maine, USA, July 2026 — <strong>Invited Discussion Lead</strong>.</li>
-              <li><b>Spaegele, C.</b>, Technology Translation and Career Perspective, Plasmonics and Nanophotonics Gordon Research Seminar, Maine, USA, July 2026 — <strong>Invited Panelist</strong>.</li>
-              <li><b>Spaegele, C.</b>, Computational Nanophotonics for AR Optics: From Performance Targets to Artifact-Robust Designs, 16th International Conference on Metamaterials, Photonic Crystals and Plasmonics (META 2026), Dublin, Ireland, July 2026 — <strong>Invited Talk</strong>.</li>
-              <li><b>Spaegele, C.</b>, Engineering of Nanoscale Materials for AR devices, Massachusetts Institute of Technology, Cambridge, MA, USA, April 2026 — <strong>Invited Lecture</strong>.</li>
-              <li><b>Spaegele, C.</b>, "Breakthrough Technologies Powering Seamless Wearables", Dubai Future Forum, Dubai, UAE, November 2025 — <strong>Invited Panelist</strong>.</li>
-              <li><b>Spaegele, C.</b>, Nanophotonic Design for Augmented Reality Displays: Opportunities and Challenges, International Conference Series on Metamaterials, Photonic Crystals and Plasmonics, Malaga, Spain, 2025 — <strong>Invited Talk</strong>.</li>
-            </ol>
-          </ul>
-
-          <h4 style="margin-top: 28px; margin-bottom: 12px;"><strong>Conference Proceedings</strong></h4>
-          <ul class="list-unstyled">
-            <ol reversed>
-              <li>Arose, C., Jung, H., Yang, H., Nie, Z., Shi, Z., <b>Spaegele, C.</b>, et al. and Iyer, P.P. High speed beam steering with liquid-crystal semiconductor metasurface at visible wavelengths. Advances in Display Technologies XVI (p. PC139150G). SPIE, March 2026.</li>
-              <li>Leitao, N.T., Put, P., <b>Spaegele, C.</b>, Gao, H., Makarova, O.A., Capasso, F., Yao, N.Y., et al. Nanoscale control and imaging of many-body dynamics in a critical dipolar ensemble. SMT, 2025.</li>
-              <li>Ossiander, M., Mason, S., Meretska, M., Rourke, S., <b>Sp&#228;gele, C.</b>, Yin, X., Benea-Chelmus, I.C. and Capasso, F. Metasurface-controlled holographic microcavities. SPIE, San Francisco, CA, USA, January 2025.</li>
-              <li>Fathi, P.U., Ossiander, M., Ricks, A., Wen, K., Letsou, T., <b>Sp&#228;gele, C.</b>, Devaney, P., Ramesh, R., Duncan, J., Portes, A., Park, J.-S., Bank, S. and Capasso, F. Enhancing second harmonic generation with digital alloys using metasurfaces. SPIE, San Francisco, CA, USA, January 2025.</li>
-              <li>Capasso, F., Lim, S.W.D. and <b>Spaegele, C.M.</b>, Singularity engineering with metasurfaces: from 0D to 4D. High Contrast Metastructures XIII. SPIE, San Francisco, CA, USA, January 2024.</li>
-              <li><b>Spaegele, C.M.</b>, Tamagnone, M., Lim, S.W.D., Ossiander, M., Meretska, M. and Capasso, F. <em>Topologically protected polarization singularities in four dimensions.</em> CLEO, San Jose, CA, USA, May 2023.</li>
-              <li>Lim, S.W.D., Park, J.S., Kazakov, D., <b>Spaegele, C.M.</b>, Dorrah, A.H., Meretska, M.L. and Capasso, F. Point singularity array with metasurfaces for blue-detuned atomic traps. In Optical Trapping and Optical Micromanipulation XX, p. PC126490U. SPIE, San Francisco, CA, USA, January 2023.</li>
-              <li>Park, J.S., Vaillancourt, K., Lim, S.W.D., <b>Spaegele, C.M.</b> and Capasso, F. <em>All-dielectric, visible wavelength focusing metalens with planar surface for mechanical robustness.</em> CLEO, San Jose, CA, USA, May 2023.</li>
-              <li>Martin, L., Gao, H., Makarova, O., Leitao, N., Zhu, Q.Z., Zhou, H., <b>Spaegele, C.</b>, Machielse, B., Cremer, J., Walsworth, R. and Capasso, F. <em>Nanoscale control and readout of nitrogen vacancy ensembles for imaging and many-body physics.</em> Bulletin of the American Physical Society, 2023.</li>
-              <li>Ossiander, M., Meretska, M.L., Rourke, S., <b>Sp&#228;gele, C.</b>, Yin, X., Benea-Chelmus, I.C. and Capasso, F. <em>Optical Microcavities Stabilized using Dielectric Metasurfaces.</em> CLEO, San Jose, CA, USA, May 2022.</li>
-              <li>Makarova, O., Martin, L., <b>Spaegele, C.</b>, Zhou, H., Leitao, N., Zhu, Q.Z., Machielse, B., Cremer, J., Maskara, N., Park, H. and Walsworth, R. <em>Towards non-equilibrium spin dynamics with spin spirals in dense ensembles of NV centers.</em> APS March Meeting, March 2022.</li>
-              <li><b>Spaegele, C.</b>, Tamagnone, M., Kazakov, D., Ossiander, M., Piccardo, M. and Capasso, F. <em>External cavity lasers based on wide-angle multifunctional metasurfaces.</em> In Metamaterials, Metadevices, and Metasystems 2021 (Vol. 11795, p. 1179519). SPIE, August 2021.</li>
-              <li><b>Sp&#228;gele, C.M.</b>, Tamagnone, M., Kazakov, D., Ossiander, M., Piccardo, M. and Capasso, F. <em>Non-local multifunctional metasurfaces and their external cavity laser application.</em> CLEO, San Jose, CA, USA, May 2021.</li>
-              <li><b>Sp&#228;gele, C.M.</b>, Tamagnone, M., Kazakov, D., Piccardo, M. and Capasso, F. <em>Metasurface-based external cavity diode laser.</em> CLEO, San Jose, CA, USA, May 2020.</li>
-              <li>Tamagnone, M., Meretska, M., Chaudhary, K., <b>Spaegele, C.M.</b>, Zhu, A., Li, J., Edgar, J.H., Ambrosio, A. and Capasso, F. <em>High Q-factor resonators and nanoantennas based on phonon polaritons in van der Waals materials.</em> CLEO, San Jose, CA, USA, May 2020.</li>
-              <li><b>Sp&#228;gele, C.M.</b>, Yin, X., Tamagnone, M., Chaudhary, K., Oscurato, S.L., Li, J., Li, R., Rubin, N., Jauregui, L.A., Kim, P., Edgar, J.H., Ambrosio, A. and Capasso, F. <em>Reconfigurable Polaritonics using Phase Change Materials.</em> Spring conference German Physical Society, 2020.</li>
-              <li>Tamagnone, M., Chaudhary, K., Yin, X., <b>Spaegele, C.</b>, Li, J., Oscurato, S., Rubin, N.A., Jauregui, L., Kim, P., Edgar, J.H., Ambrosio, A. and Capasso, F. <em>Polariton Meta-Optics with Phase-Change Materials.</em> CLEO, San Jose, CA, USA, May 2019.</li>
-              <li>Yin, X., <b>Sp&#228;gele, C.M.</b>, Tamagnone, M., Chaudhary, K., Oscurato, S.L., Li, J., Li, R., Rubin, N., Jauregui, L.A., Kim, P., Edgar, J.H., Ambrosio, A. and Capasso, F. <em>Reconfigurable mid-infrared optical elements using phase change materials.</em> CLEO, San Jose, CA, USA, May 2019.</li>
-            </ol>
-          </ul>
-        </div>
-      </div>
-    </div>
-
-  </div>
-</section><!-- End Publications Section -->
-    
-</main><!-- End #main -->
-<!-- ======= Footer ======= -->
-<footer id="footer">
-  <div class="container">
-    <div class="copyright">
-      &copy; Copyright <strong><span id="year"></span> <br>Christina Spaegele</strong>
-    </div>
-    <div class="credits">
-    </div>
-  </div>
-</footer><!-- End  Footer -->
-<script>
-  document.getElementById('year').textContent = new Date().getFullYear();
-</script>
-
-
-  <a href="#" class="back-to-top d-flex align-items-center justify-content-center"><i class="bi bi-arrow-up-short"></i></a>
-
-  <!-- Vendor JS Files -->
-  <script src="assets/vendor/purecounter/purecounter_vanilla.js"></script>
-  <script src="assets/vendor/aos/aos.js"></script>
-  <script src="assets/vendor/bootstrap/js/bootstrap.bundle.min.js"></script>
-  <script src="assets/vendor/glightbox/js/glightbox.min.js"></script>
-  <script src="assets/vendor/isotope-layout/isotope.pkgd.min.js"></script>
-  <script src="assets/vendor/swiper/swiper-bundle.min.js"></script>
-  <script src="assets/vendor/typed.js/typed.umd.js"></script>
-  <script src="assets/vendor/waypoints/noframework.waypoints.js"></script>
-  <script src="assets/vendor/php-email-form/validate.js"></script>
-
-  <!-- Template Main JS File -->
-  <script src="assets/js/main.js"></script>
-
+</footer>
 </body>
-
 </html>
